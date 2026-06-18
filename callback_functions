@@ -1,0 +1,91 @@
+function showMessage() {
+    console.log("Welcome to JavaScript Training");
+}
+
+function greetUser(callback) {
+    console.log("Hello Amit");
+    callback();
+}
+
+greetUser(showMessage);
+
+function calculate(num1, num2, callback) {
+    return callback(num1, num2);
+}
+
+function addition(a, b) {
+    return a + b;
+}
+
+function subtraction(a, b) {
+    return a - b;
+}
+
+function multiplication(a, b) {
+    return a * b;
+}
+
+function division(a, b) {
+    return a / b;
+}
+
+console.log("Addition:", calculate(10, 5, addition));
+console.log("Subtraction:", calculate(10, 5, subtraction));
+console.log("Multiplication:", calculate(10, 5, multiplication));
+console.log("Division:", calculate(10, 5, division));
+
+const students = [
+    { name: "Amit", marks: 75 },
+    { name: "Riya", marks: 38 },
+    { name: "Rahul", marks: 60 },
+    { name: "Priya", marks: 45 }
+];
+
+function processStudents(data, callback) {
+    callback(data);
+}
+
+function displayNames(data) {
+    console.log("Student Names:");
+    data.forEach(student => console.log(student.name));
+}
+
+function displayMarks(data) {
+    console.log("Student Marks:");
+    data.forEach(student => console.log(student.marks));
+}
+
+function displayPassedStudents(data) {
+    console.log("Passed Students:");
+    data.forEach(student => {
+        if (student.marks > 40) {
+            console.log(student.name);
+        }
+    });
+}
+
+processStudents(students, displayNames);
+processStudents(students, displayMarks);
+processStudents(students, displayPassedStudents);
+
+console.log("Loading...");
+
+setTimeout(function () {
+    console.log("Data Loaded Successfully");
+}, 3000);
+
+function deliverOrder() {
+    console.log("Order Delivered");
+}
+
+function prepareOrder(callback) {
+    console.log("Order Prepared");
+    callback();
+}
+
+function placeOrder(callback) {
+    console.log("Order Placed");
+    callback(deliverOrder);
+}
+
+placeOrder(prepareOrder);
